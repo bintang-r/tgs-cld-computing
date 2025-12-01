@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bintang Plant | Toko Tanaman</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+      /* Warna Premium: Forest Green & Sage */
+      :root {
+        --primary-dark: #0e3a20; /* Lebih gelap, seperti Forest Green */
+        --primary-light: #4c8a6b; /* Sage/Moss Green */
+        --primary-bg: #f7f9f7; /* Background yang lebih mewah */
+      }
+      .primary-dark-bg {
+        background-color: var(--primary-dark);
+      }
+      .primary-dark-text {
+        color: var(--primary-dark);
+      }
+      .gradient-primary {
+        background: linear-gradient(
+          90deg,
+          var(--primary-dark) 0%,
+          #2c5f42 100%
+        ); /* Transisi Green yang halus */
+      }
+      .btn-primary {
+        background-color: var(--primary-dark);
+        transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+      }
+      .btn-primary:hover {
+        background-color: var(--primary-light);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(14, 58, 32, 0.3);
+      }
+      /* Gaya Navigasi */
+      .nav-link {
+        position: relative;
+        padding-bottom: 0.5rem;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0%;
+        height: 3px;
+        background-color: #a7f3d0; /* green-200 */
+        transition: width 0.3s ease-out;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+      .nav-link.active {
+        font-weight: 600;
+        color: #a7f3d0;
+      }
+      /* Category Button Baru */
+      .category-btn {
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        background: var(--primary-bg);
+        color: var(--primary-dark);
+        font-weight: 600;
+        transition: 0.3s;
+        border: 2px solid var(--primary-dark);
+      }
+      .category-btn.active,
+      .category-btn:hover {
+        background: var(--primary-dark);
+        color: #fff;
+        box-shadow: 0 5px 15px rgba(14, 58, 32, 0.4);
+        transform: translateY(-1px);
+      }
+      /* Modal */
+      #productModal {
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      #productModal.active {
+        display: flex !important;
+      }
+      /* Modal Cart */
+      #cartModal {
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      #cartModal.active {
+        display: flex !important;
+      }
+      /* Scrollbar Hide (Testimoni) */
+      #testiCarousel {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      #testiCarousel::-webkit-scrollbar {
+        display: none;
+      }
+      /* Scrollbar untuk Cart List */
+      #cartItemsList::-webkit-scrollbar {
+        width: 8px;
+      }
+      #cartItemsList::-webkit-scrollbar-thumb {
+        background-color: var(--primary-light);
+        border-radius: 4px;
+      }
+      #cartItemsList::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[--primary-bg]">
+    <nav class="primary-dark-bg text-white py-4 shadow-2xl sticky top-0 z-40">
+      <div class="container mx-auto flex justify-between items-center px-6">
+        <a
+          href="#beranda"
+          class="font-bold text-3xl tracking-wide flex items-center gap-2"
+        >
+          <span class="fa-solid fa-seedling text-green-300 text-xl"></span>
+          <span>Bintang Plant</span>
+        </a>
+
+        <ul class="hidden md:flex gap-8 font-medium text-lg" id="navbar">
+          <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+          <li><a href="#tentang" class="nav-link">Tentang Kami</a></li>
+          <li><a href="#produk" class="nav-link">Koleksi</a></li>
+          <li><a href="#layanan" class="nav-link">Layanan</a></li>
+          <li><a href="#testimoni" class="nav-link">Review</a></li>
+        </ul>
+
+        <div class="flex items-center gap-6">
+          <button
+            class="relative hover:text-green-300 transition"
+            id="openCartBtn"
+          >
+            <span class="fa-solid fa-cart-shopping text-xl"></span>
+            <span
+              id="cartCount"
+              class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold"
+              >0</span
+            >
+          </button>
+
+          <a
+            href="#kontak"
+            class="bg-green-500 text-white px-5 py-2 rounded-full hover:bg-green-600 flex items-center gap-2 shadow-lg font-bold transition hidden lg:flex"
+          >
+            <i class="fa-brands fa-whatsapp"></i> Hubungi
+          </a>
+
+          <button id="menuBtn" class="md:hidden text-2xl hover:text-green-300">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="md:hidden hidden">
+        <ul class="flex flex-col gap-1 py-3 px-6 text-center font-medium">
+          <li>
+            <a
+              href="#beranda"
+              class="nav-link block py-3 hover:bg-green-700 rounded-lg"
+              >Beranda</a
+            >
+          </li>
+          <li>
+            <a
+              href="#tentang"
+              class="nav-link block py-3 hover:bg-green-700 rounded-lg"
+              >Tentang Kami</a
+            >
+          </li>
+          <li>
+            <a
+              href="#produk"
+              class="nav-link block py-3 hover:bg-green-700 rounded-lg"
+              >Koleksi</a
+            >
+          </li>
+          <li>
+            <a
+              href="#layanan"
+              class="nav-link block py-3 hover:bg-green-700 rounded-lg"
+              >Layanan</a
+            >
+          </li>
+          <li>
+            <a
+              href="#testimoni"
+              class="nav-link block py-3 hover:bg-green-700 rounded-lg"
+              >Review</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <section
+      id="beranda"
+      class="gradient-primary text-white pt-32 pb-28 relative overflow-hidden"
+    >
+      <div
+        class="container mx-auto flex flex-col md:flex-row items-center px-6"
+      >
+        <div class="md:w-1/2 text-center md:text-left">
+          <p class="text-xl text-green-300 mb-3 font-semibold">
+            Bintang Plangt - Solusi Hijau Anda
+          </p>
+          <h1
+            id="heroTyping"
+            class="text-6xl md:text-7xl font-bold mb-6 leading-tight"
+          >
+            Dapatkan Tanaman Hias Terbaik Sekarang! 🌿
+          </h1>
+
+          <p class="mb-10 text-xl md:w-4/5 text-green-200 opacity-90">
+            Tingkatkan kualitas hidup dan estetika ruang Anda dengan tanaman
+            hias premium. Pilihan terbaik untuk rumah dan kantor.
+          </p>
+
+          <a
+            href="#produk"
+            class="bg-white primary-dark-text px-10 py-4 rounded-full font-bold shadow-2xl hover:bg-gray-100 transition btn-primary-alt text-lg inline-flex items-center text-semibold"
+          >
+            Jelajahi Koleksi <i class="fa-solid fa-arrow-right ml-3"></i>
+          </a>
+        </div>
+
+        <div class="md:w-1/2 flex justify-center mt-12 md:mt-0">
+          <img
+            src="./img/ILUSTRATION-PLANT.png"
+            alt="illustration"
+            style="width: 500px"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="py-24 bg-white">
+      <div
+        class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16"
+      >
+        <div class="md:w-1/2 relative">
+          <img
+            src="./img//ILLUSTRATION-HUMAN-PLANT.png"
+            alt="illustration"
+            class="rounded-3xl shadow-2xl"
+          />
+        </div>
+
+        <div class="md:w-1/2">
+          <span class="text-lg font-semibold text-[--primary-light] mb-2 block"
+            >#GreenLiving</span
+          >
+          <h2 class="text-5xl font-bold primary-dark-text mb-6">
+            Kami Hadirkan Kualitas, Bukan Sekadar Tanaman
+          </h2>
+
+          <p class="text-gray-600 mb-8 text-lg">
+            Sejak 2020, TokoTanaman berkomitmen menjadi sumber tanaman hias
+            terbaik Anda. Kami hanya memilih spesimen paling sehat, dirawat
+            dengan hati-hati, dan siap memperindah setiap sudut ruangan.
+          </p>
+
+          <ul class="space-y-4 text-gray-700 text-lg">
+            <li class="flex items-start gap-3">
+              <i
+                class="fa-solid fa-check-double text-green-600 mt-1 text-xl"
+              ></i>
+              Tanaman Sehat dan Terawat
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-truck-fast text-green-600 mt-1 text-xl"></i>
+              Garansi Pengiriman Aman (Packing Premium)
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-user-tie text-green-600 mt-1 text-xl"></i>
+              Konsultasi Perawatan Gratis dari Ahli
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="produk"
+      class="py-24 container mx-auto px-6 min-h-screen flex flex-col"
+    >
+      <h2 class="text-5xl font-bold text-center primary-dark-text mb-4">
+        Koleksi Eksklusif Kami
+      </h2>
+
+      <p class="text-center text-xl text-gray-600 mb-12">
+        Pilih dari berbagai kategori tanaman hias terbaik untuk setiap kebutuhan
+        ruangan Anda.
+      </p>
+
+      <div
+        class="flex justify-center flex-wrap gap-3 sm:gap-4 mb-16"
+        id="categoryBar"
+      >
+        <button class="category-btn active" data-category="all">
+          Semua Koleksi
+        </button>
+        <button class="category-btn" data-category="indoor">
+          Tanaman Indoor
+        </button>
+        <button class="category-btn" data-category="outdoor">
+          Tanaman Outdoor
+        </button>
+        <button class="category-btn" data-category="rare">
+          Tanaman Langka
+        </button>
+      </div>
+
+      <div
+        id="productGrid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10 w-full"
+      ></div>
+
+      <div class="text-center mt-16">
+        <button
+          class="btn-primary text-white px-10 py-4 rounded-full font-bold transition text-lg shadow-xl"
+        >
+          Lihat Produk Lainnya (+5)
+        </button>
+      </div>
+    </section>
+
+    <section id="layanan" class="py-24 bg-green-50">
+      <div class="container mx-auto px-6">
+        <h2 class="text-5xl font-bold text-center primary-dark-text mb-4">
+          Layanan Pelengkap Premium
+        </h2>
+
+        <p class="text-center text-xl text-gray-600 mb-16">
+          Kami tidak hanya menjual, kami menyediakan solusi perawatan tanaman
+          lengkap.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-10">
+          <div
+            class="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02] text-center border-t-8 border-[--primary-light]"
+          >
+            <i
+              class="fa-solid fa-tools text-5xl text-[--primary-light] mb-5 bg-green-100 p-4 rounded-xl"
+            ></i>
+
+            <h4 class="text-2xl font-bold primary-dark-text mb-3">
+              Repotting & Perawatan
+            </h4>
+
+            <p class="text-gray-600">
+              Layanan profesional untuk memindahkan pot dan memastikan tanaman
+              Anda tetap sehat, termasuk penanganan hama.
+            </p>
+          </div>
+
+          <div
+            class="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02] text-center border-t-8 border-[--primary-light]"
+          >
+            <i
+              class="fa-solid fa-palette text-5xl text-[--primary-light] mb-5 bg-green-100 p-4 rounded-xl"
+            ></i>
+
+            <h4 class="text-2xl font-bold primary-dark-text mb-3">
+              Konsultasi Desain Hijau
+            </h4>
+
+            <p class="text-gray-600">
+              Bantuan ahli dalam memilih dan menata tanaman untuk interior rumah
+              atau kantor Anda agar menciptakan suasana elegan.
+            </p>
+          </div>
+
+          <div
+            class="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02] text-center border-t-8 border-[--primary-light]"
+          >
+            <i
+              class="fa-solid fa-gift text-5xl text-[--primary-light] mb-5 bg-green-100 p-4 rounded-xl"
+            ></i>
+
+            <h4 class="text-2xl font-bold primary-dark-text mb-3">
+              Kado & Custom Hampers
+            </h4>
+
+            <p class="text-gray-600">
+              Buat hadiah tanaman unik dengan bungkus kado spesial, kartu ucapan
+              desainer, dan pengiriman prioritas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div
+      id="productModal"
+      class="fixed inset-0 bg-black bg-opacity-70 flex justify-center items-center z-50 transition-opacity duration-300"
+    >
+      <div
+        class="bg-white w-full max-w-2xl p-8 rounded-2xl shadow-2xl relative transform scale-90 opacity-0 transition-transform duration-300"
+        id="modalContent"
+      >
+        <button
+          id="closeProductModal"
+          class="absolute top-4 right-4 text-gray-500 hover:text-red-500 text-2xl p-3 rounded-full bg-gray-100 transition"
+        >
+          <i class="fa fa-times"></i>
+        </button>
+
+        <div id="modalProductContent"></div>
+      </div>
+    </div>
+
+    <div
+      id="cartModal"
+      class="fixed inset-0 bg-black bg-opacity-70 hidden justify-center items-center z-50 transition-opacity duration-300"
+    >
+      <div
+        class="bg-white w-full max-w-lg md:max-w-xl p-6 md:p-8 rounded-2xl shadow-2xl relative transform scale-90 opacity-0 transition-transform duration-300"
+        id="cartModalContent"
+      >
+        <button
+          id="closeCartModal"
+          class="absolute top-4 right-4 text-gray-500 hover:text-red-500 text-2xl h-10 w-10 rounded-full bg-gray-100 transition"
+        >
+          <i class="fa fa-times"></i>
+        </button>
+
+        <h3 class="text-xl font-semibold primary-dark-text mb-20 border-b pb-2">
+          Keranjang Belanja Anda
+        </h3>
+
+        <div
+          id="cartItemsList"
+          class="max-h-96 overflow-y-auto pr-2 mb-4 space-y-4"
+        >
+          <p
+            id="emptyCartMessage"
+            class="text-gray-500 text-center py-10 text-lg"
+          >
+            Keranjang Anda masih kosong. Ayo pilih tanaman keren!
+          </p>
+        </div>
+
+        <div class="border-t pt-4">
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-xl font-semibold text-gray-700"
+              >Total Belanja:</span
+            >
+            <span id="cartTotal" class="text-3xl font-bold text-green-700"
+              >Rp 0</span
+            >
+          </div>
+
+          <button
+            id="checkoutWhatsappBtn"
+            class="btn-primary text-white w-full py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg font-bold transition text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled
+          >
+            <i class="fa-brands fa-whatsapp text-2xl"></i> Checkout ke WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section id="testimoni" class="py-24 bg-[--primary-bg]">
+      <div class="container mx-auto px-6">
+        <h3 class="text-5xl font-bold text-center primary-dark-text mb-4">
+          Apa Kata Komunitas Hijau Kami
+        </h3>
+
+        <p class="text-center text-xl text-gray-600 mb-16">
+          Ratusan cerita sukses dari pelanggan yang telah mempercantik ruang
+          mereka.
+        </p>
+
+        <div class="relative flex items-center justify-center">
+          <button
+            id="prevTesti"
+            class="absolute -left-2 md:left-0 top-1/2 -translate-y-1/2 bg-white rounded-full shadow-xl p-4 z-10 text-xl text-primary-dark hover:bg-green-100 transition border border-gray-200 h-10 w-10 flex items-center justify-center"
+          >
+            <i class="fa fa-chevron-left"></i>
+          </button>
+
+          <div
+            id="testiCarousel"
+            class="flex gap-8 overflow-x-scroll scroll-smooth w-full px-4 md:px-12 mb-10"
+          ></div>
+
+          <button
+            id="nextTesti"
+            class="absolute -right-2 md:right-0 top-1/2 -translate-y-1/2 bg-white rounded-full shadow-xl p-4 z-10 text-xl text-primary-dark hover:bg-green-100 transition border border-gray-200 h-10 w-10 flex items-center justify-center"
+          >
+            <i class="fa fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="py-24 bg-white">
+      <div class="container mx-auto px-6">
+        <h3 class="text-5xl font-bold text-center primary-dark-text mb-4">
+          Ayo Mulai Proyek Hijau Anda
+        </h3>
+
+        <p class="text-center text-xl text-gray-600 mb-16">
+          Hubungi tim ahli kami untuk konsultasi gratis dan pemesanan.
+        </p>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-10 justify-center items-stretch"
+        >
+          <div
+            class="bg-white p-8 rounded-3xl shadow-xl flex flex-col items-center border border-gray-100 transform transition duration-500 hover:shadow-2xl hover:-translate-y-1"
+          >
+            <div
+              class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6 shadow-inner"
+            >
+              <i class="fa fa-map-marker-alt text-4xl text-green-700"></i>
+            </div>
+
+            <p class="font-extrabold text-2xl primary-dark-text mb-3">
+              Lokasi Toko
+            </p>
+
+            <p class="text-gray-700 text-center text-lg">
+              Jl. Tanaman Hias No. 123, <br />
+              Makassar, Sulawesi Selatan
+            </p>
+          </div>
+
+          <div
+            class="bg-green-50 p-8 rounded-3xl shadow-xl flex flex-col items-center border border-green-200 transform transition duration-500 hover:shadow-2xl hover:bg-green-100"
+          >
+            <div
+              class="w-24 h-24 bg-green-200 rounded-full flex items-center justify-center mb-6 shadow-lg"
+            >
+              <i class="fa-brands fa-whatsapp text-4xl text-green-800"></i>
+            </div>
+
+            <p class="font-extrabold text-2xl primary-dark-text mb-3">
+              Hubungi WhatsApp
+            </p>
+
+            <a
+              href="https://wa.me/6281234567890"
+              target="_blank"
+              class="bg-green-600 text-white px-6 py-2 rounded-full font-bold text-xl hover:bg-green-700 transition shadow-lg"
+            >
+              0812-3456-7890
+            </a>
+          </div>
+
+          <div
+            class="bg-white p-8 rounded-3xl shadow-xl flex flex-col items-center border border-gray-100 transform transition duration-500 hover:shadow-2xl hover:-translate-y-1"
+          >
+            <div
+              class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6 shadow-inner"
+            >
+              <i class="fa fa-clock text-4xl text-green-700"></i>
+            </div>
+
+            <p class="font-extrabold text-2xl primary-dark-text mb-3">
+              Jam Operasional
+            </p>
+
+            <p class="text-gray-700 text-center text-lg">
+              Senin - Sabtu <br />
+              09:00 - 18:00 WITA
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="primary-dark-bg text-white py-16 mt-10">
+      <div class="container mx-auto px-6">
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-12 border-b border-green-800 pb-10"
+        >
+          <div class="col-span-2 md:col-span-1">
+            <div
+              class="font-bold text-3xl tracking-wide flex items-center gap-2 mb-3"
+            >
+              <span class="fa-solid fa-seedling text-green-300"></span>
+              <span>TokoTanaman</span>
+            </div>
+
+            <p class="text-sm text-green-200">
+              Solusi terbaik Anda untuk menghijaukan setiap ruang. Tanaman
+              premium, pengiriman terjamin, dan konsultasi gratis.
+            </p>
+
+            <div class="flex gap-4 mt-6">
+              <a
+                href="#"
+                class="text-3xl text-green-300 hover:text-green-400 transition"
+                ><i class="fa-brands fa-facebook"></i
+              ></a>
+              <a
+                href="#"
+                class="text-3xl text-green-300 hover:text-green-400 transition"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a
+                href="#"
+                class="text-3xl text-green-300 hover:text-green-400 transition"
+                ><i class="fa-brands fa-twitter"></i
+              ></a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold mb-4 text-xl text-green-300">Informasi</h4>
+
+            <ul class="space-y-3 text-base text-green-200">
+              <li><a href="#beranda" class="hover:underline">Beranda</a></li>
+              <li>
+                <a href="#tentang" class="hover:underline">Tentang Kami</a>
+              </li>
+              <li>
+                <a href="#produk" class="hover:underline">Koleksi Produk</a>
+              </li>
+              <li>
+                <a href="#testimoni" class="hover:underline">Testimoni</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold mb-4 text-xl text-green-300">Bantuan</h4>
+
+            <ul class="space-y-3 text-base text-green-200">
+              <li>
+                <a href="#layanan" class="hover:underline">Layanan Kami</a>
+              </li>
+              <li><a href="#" class="hover:underline">FAQ</a></li>
+              <li>
+                <a href="#" class="hover:underline">Syarat & Ketentuan</a>
+              </li>
+              <li>
+                <a href="#kontak" class="hover:underline">Hubungi Kami</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold mb-4 text-xl text-green-300">Kontak</h4>
+
+            <ul class="space-y-3 text-base text-green-200">
+              <li>
+                <span class="fa fa-phone mr-2 text-green-400"></span>
+                0812-3456-7890
+              </li>
+              <li>
+                <span class="fa-brands fa-whatsapp mr-2 text-green-400"></span>
+                Chat via WA
+              </li>
+              <li>
+                <span class="fa fa-envelope mr-2 text-green-400"></span>
+                tokotanaman@gmail.com
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="text-center mt-10 text-sm text-green-400">
+          &copy; 2024 TokoTanaman. Hak Cipta Dilindungi. Didesain dengan
+          <i class="fa fa-heart text-red-400"></i>.
+        </div>
+      </div>
+    </footer>
+
+    <div
+      id="toastNotification"
+      class="fixed bottom-6 right-6 bg-green-700 text-white px-6 py-4 rounded-xl shadow-2xl opacity-0 transition-opacity duration-300 transform translate-y-4 z-50 pointer-events-none"
+    >
+      <i class="fa-solid fa-check-circle mr-2"></i>
+      <span id="toastMessage">Berhasil, Produk Ditambahkan ke Keranjang</span>
+    </div>
+
+    <script>
+      function showToast(message) {
+        const toast = $("#toastNotification");
+        $("#toastMessage").text(message);
+
+        // Tampilkan Toast
+        toast.css({
+          opacity: 1,
+          transform: "translateY(0)",
+          pointerEvents: "auto",
+        });
+
+        // Sembunyikan Toast setelah 3 detik
+        setTimeout(() => {
+          toast.css({
+            opacity: 0,
+            transform: "translateY(40px)",
+            pointerEvents: "none",
+          });
+        }, 3000);
+      }
+
+      $(document).on("click", ".add-cart-btn", function () {
+        const id = $(this).data("id");
+        const product = products.find((p) => p.id === id);
+        cart.push(product);
+
+        $("#cartCount")
+          .text(cart.length)
+          .css({ transform: "scale(1.5)", transition: "0.1s" })
+          .delay(100)
+          .queue(function (next) {
+            $(this).css({ transform: "scale(1)" });
+            next();
+          });
+
+        updateCartDisplay();
+        closeModal();
+
+        // >>> PANGGIL TOAST DI SINI <<<
+        showToast(`✅ Berhasil! ${product.name} ditambahkan ke keranjang.`);
+      });
+
+      const products = [
+        {
+          id: 1,
+          name: "Monstera Deliciosa",
+          price: 45000,
+          category: "indoor",
+          description:
+            "Tanaman ikonik dengan daun berlubang yang besar. Cocok untuk desain interior modern.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/1.jpg",
+        },
+        {
+          id: 2,
+          name: "Lidah Mertua",
+          price: 30000,
+          category: "indoor",
+          description:
+            "Tahan banting dan efektif membersihkan udara. Perawatan super mudah.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/2.jpg",
+        },
+        {
+          id: 3,
+          name: "Fiddle Leaf Fig",
+          price: 60000,
+          category: "indoor",
+          description:
+            "Pohon indoor yang elegan dengan daun besar berbentuk biola. Ideal sebagai *statement piece*.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/3.jpg",
+        },
+        {
+          id: 4,
+          name: "Aglonema Emerald",
+          price: 55000,
+          category: "rare",
+          description:
+            "Aglonema dengan warna hijau zamrud yang mewah. Koleksi wajib bagi kolektor.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/4.jpg",
+        },
+        {
+          id: 5,
+          name: "Palem Kipas",
+          price: 70000,
+          category: "outdoor",
+          description:
+            "Palem tropis yang indah untuk taman atau teras. Memberikan nuansa liburan.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/5.jpg",
+        },
+        {
+          id: 6,
+          name: "Kaktus Mini",
+          price: 25000,
+          category: "indoor",
+          description:
+            "Miniatur kaktus yang lucu, sempurna untuk meja kerja atau hadiah.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/6.jpg",
+        },
+        {
+          id: 7,
+          name: "Bambu Jepang",
+          price: 80000,
+          category: "outdoor",
+          description:
+            "Tanaman pagar yang cepat tumbuh, memberikan privasi dan estetika alami.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/7.jpg",
+        },
+        {
+          id: 8,
+          name: "Philodendron Pink",
+          price: 120000,
+          category: "rare",
+          description:
+            "Varietas langka dengan daun berwarna merah muda cerah. Sangat cantik dan dicari.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/8.jpg",
+        },
+        {
+          id: 9,
+          name: "Calathea Ornata",
+          price: 40000,
+          category: "indoor",
+          description: "Daun bergaris halus, cantik untuk sudut ruangan.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/9.jpg",
+        },
+        {
+          id: 10,
+          name: "Pothos Emas",
+          price: 20000,
+          category: "indoor",
+          description: "Tanaman gantung yang mudah dirawat dan cepat tumbuh.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/10.jpg",
+        },
+        {
+          id: 11,
+          name: "Zamioculcas (ZZ Plant)",
+          price: 50000,
+          category: "indoor",
+          description: "Tahan kekeringan, pilihan sempurna untuk pemula.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/11.jpg",
+        },
+        {
+          id: 12,
+          name: "Bonsai Ficus",
+          price: 250000,
+          category: "outdoor",
+          description: "Bonsai premium, seni hidup di rumah Anda.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/12.jpg",
+        },
+        {
+          id: 13,
+          name: "Anggrek Bulan",
+          price: 150000,
+          category: "indoor",
+          description: "Bunga anggrek elegan dengan perawatan khusus.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/13.jpg",
+        },
+        {
+          id: 14,
+          name: "Peperomia Watermelon",
+          price: 35000,
+          category: "indoor",
+          description: "Daun seperti kulit semangka, unik dan menarik.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/14.jpg",
+        },
+        {
+          id: 15,
+          name: "Alocasia Black Velvet",
+          price: 90000,
+          category: "rare",
+          description: "Alocasia dengan daun bertekstur beludru hitam.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/15.jpg",
+        },
+        {
+          id: 16,
+          name: "Karet Kebun",
+          price: 65000,
+          category: "outdoor",
+          description: "Pohon peneduh cepat tumbuh untuk taman.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/16.jpg",
+        },
+        {
+          id: 17,
+          name: "Echeveria Setosa",
+          price: 28000,
+          category: "indoor",
+          description: "Succulent berbulu, indah di bawah sinar matahari.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/17.jpg",
+        },
+        {
+          id: 18,
+          name: "Stromanthe Triostar",
+          price: 75000,
+          category: "rare",
+          description: "Daun tiga warna: hijau, putih, dan pink cerah.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/18.jpg",
+        },
+        {
+          id: 19,
+          name: "Pachira Aquatica",
+          price: 55000,
+          category: "indoor",
+          description: "Pohon uang, dipercaya membawa keberuntungan.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/19.jpg",
+        },
+        {
+          id: 20,
+          name: "Begonia Maculata",
+          price: 48000,
+          category: "indoor",
+          description: "Daun berbintik perak, sangat dekoratif.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/20.jpg",
+        },
+        {
+          id: 21,
+          name: "Dracaena Marginata",
+          price: 40000,
+          category: "indoor",
+          description: "Tanaman tropis dengan siluet dramatis.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/21.jpg",
+        },
+        {
+          id: 22,
+          name: "Cycas Revoluta (Sikas)",
+          price: 180000,
+          category: "outdoor",
+          description: "Mirip palem purba, tahan lama dan elegan.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/22.jpg",
+        },
+        {
+          id: 23,
+          name: "Nepenthes (Kantong Semar)",
+          price: 85000,
+          category: "rare",
+          description: "Tanaman karnivora unik, penangkap serangga alami.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/23.jpg",
+        },
+        {
+          id: 24,
+          name: "Asparagus Fern",
+          price: 22000,
+          category: "indoor",
+          description:
+            "Tekstur ringan dan berbulu, cocok untuk keranjang gantung.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/24.jpg",
+        },
+        {
+          id: 25,
+          name: "Cactus Cereus Peru",
+          price: 70000,
+          category: "indoor",
+          description: "Kaktus kolom besar, ideal untuk nuansa gurun.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/25.jpg",
+        },
+        {
+          id: 26,
+          name: "Golden Barrel Cactus",
+          price: 95000,
+          category: "rare",
+          description: "Kaktus bulat berwarna emas, koleksi langka.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/26.jpg",
+        },
+        {
+          id: 27,
+          name: "Yucca Elephantipes",
+          price: 60000,
+          category: "outdoor",
+          description: "Pohon kecil dengan daun pedang yang kuat.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/27.jpg",
+        },
+        {
+          id: 28,
+          name: "Haworthia Cooperi",
+          price: 32000,
+          category: "indoor",
+          description: "Succulent transparan, terlihat seperti kristal hijau.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/28.jpg",
+        },
+        {
+          id: 29,
+          name: "Bird of Paradise",
+          price: 110000,
+          category: "outdoor",
+          description: "Bunga indah menyerupai burung, simbol tropis.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/29.jpg",
+        },
+        {
+          id: 30,
+          name: "Philodendron Birkin",
+          price: 130000,
+          category: "rare",
+          description: "Daun hijau gelap dengan garis-garis putih unik.",
+          // >>> LINK IMAGE BARU <<<
+          image: "./img/product/30.jpg",
+        },
+      ];
+
+      let cart = [];
+      let currentCategory = "all";
+
+      // >>> Variabel untuk Fitur Load More <<<
+      const productsPerLoad = 5; // Jumlah produk yang akan dimuat setiap kali tombol ditekan
+      let currentProductCount = 8; // Mulai dengan 8 produk (default tampilan awal)
+      const loadMoreBtn = $(".btn-primary.shadow-xl"); // Tombol "Lihat Produk Lainnya"
+
+      // ----------------------------------------------------
+      // 1. Render Product Grid
+      // ----------------------------------------------------
+      function renderProducts(category = "all", count = currentProductCount) {
+        const grid = $("#productGrid");
+        grid.empty();
+
+        let filteredProducts =
+          category === "all"
+            ? products
+            : products.filter((p) => p.category === category);
+
+        const productsToShow = filteredProducts.slice(0, count);
+
+        productsToShow.forEach((p) => {
+          const isRare = p.category === "rare";
+          grid.append(`
+            <div class="bg-white shadow-xl rounded-2xl p-6 flex flex-col hover:shadow-2xl transition duration-300 border border-gray-100 relative transform hover:-translate-y-1">
+                ${
+                  isRare
+                    ? '<span class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md z-10">LANGKA</span>'
+                    : ""
+                }
+              <div class="h-48 rounded-xl flex items-center justify-center mb-5 overflow-hidden shadow-inner bg-gray-100">
+    <img src="${p.image}" alt="${
+            p.name
+          }" class="object-cover w-full h-full transform hover:scale-105 transition duration-500">
+</div>
+                <h3 class="text-2xl font-semibold primary-dark-text mb-1">${
+                  p.name
+                }</h3>
+                <span class="text-sm text-gray-500 mb-3 capitalize">${
+                  p.category
+                }</span>
+                <p class="text-green-700 font-bold mb-5 text-3xl">Rp ${p.price.toLocaleString(
+                  "id-ID"
+                )}</p>
+                <div class="flex justify-between items-center mt-auto gap-3">
+                    <button class="btn-primary text-white px-5 py-3 rounded-xl flex-1 flex items-center justify-center gap-2 shadow-lg font-semibold add-cart-btn text-lg" data-id="${
+                      p.id
+                    }">
+                        <i class="fa-solid fa-cart-plus"></i> Beli
+                    </button>
+                    <button class="bg-gray-200 text-primary-dark w-10 h-10 rounded-full hover:bg-green-200 flex items-center justify-center shadow font-semibold view-btn transition text-xl" data-id="${
+                      p.id
+                    }">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> 
+                    </button>
+                </div>
+            </div>
+        `);
+        });
+        checkLoadMoreButton(filteredProducts.length);
+      }
+
+      // Panggil renderProducts saat halaman dimuat
+      renderProducts();
+
+      // ----------------------------------------------------
+      // 2. Load More Logic
+      // ----------------------------------------------------
+      function loadMoreProducts() {
+        currentProductCount += productsPerLoad;
+        renderProducts(currentCategory, currentProductCount);
+      }
+
+      // Cek apakah tombol Load More perlu disembunyikan
+      function checkLoadMoreButton(totalFilteredProducts) {
+        if (currentProductCount >= totalFilteredProducts) {
+          loadMoreBtn.hide();
+        } else {
+          loadMoreBtn.show();
+        }
+      }
+
+      // Tambahkan event listener pada tombol "Lihat Produk Lainnya"
+      loadMoreBtn.on("click", loadMoreProducts);
+
+      // ----------------------------------------------------
+      // 3. Category Filter
+      // ----------------------------------------------------
+      $(".category-btn").click(function () {
+        $(".category-btn").removeClass("active");
+        $(this).addClass("active");
+        currentCategory = $(this).data("category");
+        currentProductCount = 8; // Reset count saat kategori diubah
+        renderProducts(currentCategory, currentProductCount);
+      });
+
+      // ----------------------------------------------------
+      // 4. Product Modal Logic
+      // ----------------------------------------------------
+      function closeModal() {
+        $("#modalContent").css({ transform: "scale(0.9)", opacity: "0" });
+        setTimeout(() => {
+          $("#productModal").removeClass("active");
+        }, 300);
+      }
+
+      $(document).on("click", ".view-btn", function () {
+        const id = $(this).data("id");
+        const p = products.find((x) => x.id === id);
+        const isRare = p.category === "rare";
+
+        $("#modalProductContent").html(`
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/3 flex-shrink-0">
+                    <div class="h-64 w-full rounded-2xl flex items-center justify-center overflow-hidden relative shadow-lg bg-gray-100">
+                        <img src="${
+                          p.image
+                        }" alt="${p.name}" class="object-cover w-full h-full">
+                        ${
+                          isRare
+                            ? '<span class="absolute top-4 left-4 bg-red-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">RARE ITEM</span>'
+                            : ""
+                        }
+                    </div>
+                </div>
+                <div class="md:w-2/3">
+                    <span class="text-base text-gray-500 mb-1 block capitalize">${
+                      p.category
+                    }</span>
+                    <h3 class="text-4xl font-extrabold primary-dark-text mb-2">${
+                      p.name
+                    }</h3>
+                    <p class="text-3xl font-extrabold text-green-700 mb-6 border-b pb-4">Rp ${p.price.toLocaleString(
+                      "id-ID"
+                    )}</p>
+                    <p class="text-gray-700 mb-8 text-lg">${p.description}</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button class="btn-primary text-white px-6 py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg font-semibold add-cart-btn" data-id="${
+                          p.id
+                        }">
+                            <i class="fa-solid fa-cart-plus"></i> Kerjanjang 
+                        </button>
+                        <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20${encodeURIComponent(
+                          p.name
+                        )}%20(ID:%20${p.id}).%20Berapa%20lama%20pengirimannya?" target="_blank"
+                            class="bg-green-500 text-white px-6 py-3 rounded-xl hover:bg-green-600 flex items-center justify-center gap-2 shadow-lg font-semibold transition">
+                            <i class="fa-brands fa-whatsapp"></i> Chat WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `);
+        $("#productModal").addClass("active");
+        $("#modalContent").css({ transform: "scale(1)", opacity: "1" });
+      });
+
+      $("#closeProductModal").click(closeModal);
+
+      $("#productModal").on("click", function (e) {
+        if (e.target === this) {
+          closeModal();
+        }
+      });
+
+      // ----------------------------------------------------
+      // 5. Cart Logic & Cart Display
+      // ----------------------------------------------------
+      // ... (Bagian JavaScript di atas ini tetap sama) ...
+
+      // ----------------------------------------------------
+      // 5. Cart Logic & Cart Display (MODIFIED)
+      // ----------------------------------------------------
+      function updateCartDisplay() {
+        const list = $("#cartItemsList");
+        const totalElement = $("#cartTotal");
+        const checkoutBtn = $("#checkoutWhatsappBtn");
+
+        list.empty();
+        let total = 0;
+
+        if (cart.length === 0) {
+          list.append(
+            '<p id="emptyCartMessage" class="text-gray-500 text-center py-10 text-lg">Keranjang Anda masih kosong. Ayo pilih tanaman keren!</p>'
+          );
+          totalElement.text("Rp 0");
+          checkoutBtn.prop("disabled", true);
+          return;
+        }
+
+        // Agregasi produk untuk display
+        // Menggunakan Map untuk menyimpan agregasi berdasarkan ID dan kuantitas
+        const aggregatedCart = cart.reduce((acc, product) => {
+          const existing = acc.find((item) => item.id === product.id);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            acc.push({ ...product, qty: 1 });
+          }
+          total += product.price;
+          return acc;
+        }, []);
+
+        aggregatedCart.forEach((item) => {
+          const subtotal = item.price * item.qty;
+          list.append(`
+                  <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg shadow-sm border border-green-100">
+                      <div class="flex items-center gap-3 w-1/2">
+                          <div>
+                              <p class="text-base font-bold primary-dark-text truncate">${
+                                item.name
+                              }</p>
+                              <p class="text-xs text-gray-500">${item.category.toUpperCase()}</p>
+                          </div>
+                      </div>
+                      
+                      <div class="flex items-center gap-2">
+                          <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden">
+                              <button class="qty-btn bg-white w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-100 text-lg" data-action="decrease" data-id="${
+                                item.id
+                              }">
+                                  <i class="fa fa-minus"></i>
+                              </button>
+                              <span class="w-8 text-center text-sm font-semibold primary-dark-text">${
+                                item.qty
+                              }</span>
+                              <button class="qty-btn bg-white w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-100 text-lg" data-action="increase" data-id="${
+                                item.id
+                              }">
+                                  <i class="fa fa-plus"></i>
+                              </button>
+                          </div>
+                          
+                          <span class="text-sm font-bold text-green-600 min-w-[70px] text-right">Rp ${subtotal.toLocaleString(
+                            "id-ID"
+                          )}</span>
+                          <button class="remove-item-btn text-red-500 hover:text-red-700 transition ml-2" data-id="${
+                            item.id
+                          }" data-action="delete">
+                              <i class="fa fa-trash-can text-base"></i>
+                          </button>
+                      </div>
+                  </div>
+              `);
+        });
+
+        totalElement.text(`Rp ${total.toLocaleString("id-ID")}`);
+        checkoutBtn.prop("disabled", false);
+        checkoutBtn.data("total", total);
+      }
+
+      // Fungsi untuk menambah kuantitas
+      function increaseItem(id) {
+        const product = products.find((p) => p.id === id);
+        if (product) {
+          cart.push(product);
+          $("#cartCount").text(cart.length);
+          updateCartDisplay();
+        }
+      }
+
+      // Fungsi untuk mengurangi kuantitas
+      function decreaseItem(id) {
+        // Cari index item terakhir dengan ID tersebut
+        const index = cart.lastIndexOf(cart.find((item) => item.id === id));
+
+        if (index > -1) {
+          cart.splice(index, 1); // Hapus satu item
+          $("#cartCount").text(cart.length);
+          updateCartDisplay();
+        }
+      }
+
+      // ----------------------------------------------------
+      // Event Listeners Counter dan Delete
+      // ----------------------------------------------------
+
+      // Listener untuk tombol + dan -
+      $(document).on("click", ".qty-btn", function () {
+        const id = $(this).data("id");
+        const action = $(this).data("action");
+
+        if (action === "increase") {
+          increaseItem(id);
+        } else if (action === "decrease") {
+          // Jika kuantitas saat ini 1, tombol decrease akan menghapus item.
+          // Atau kita biarkan decreaseItem yang menghapus jika count menjadi 0
+          const itemInCart = cart.filter((item) => item.id === id);
+          if (itemInCart.length > 1) {
+            decreaseItem(id);
+          } else {
+            // Hapus item jika kuantitasnya 1 dan tombol minus diklik
+            removeItemCompletely(id);
+          }
+        }
+      });
+
+      // Fungsi untuk menghapus semua item dengan ID tertentu
+      function removeItemCompletely(id) {
+        cart = cart.filter((item) => item.id !== id);
+        $("#cartCount").text(cart.length);
+        updateCartDisplay();
+      }
+
+      // Listener untuk tombol Hapus (tong sampah)
+      $(document).on("click", ".remove-item-btn", function () {
+        const idToRemove = $(this).data("id");
+        removeItemCompletely(idToRemove);
+      });
+
+      // ----------------------------------------------------
+      // ... (lanjutan script yang lain seperti .add-cart-btn, close/open modal, checkout, dll. tetap sama) ...
+      // Perhatikan: Anda perlu menghapus `$(document).on("click", ".remove-item-btn", function () { ... });` yang lama
+      // dan pastikan bagian `add-cart-btn` hanya memanggil `updateCartDisplay();`
+      // ----------------------------------------------------
+
+      // Mengganti logic .add-cart-btn yang lama:
+      $(document).on("click", ".add-cart-btn", function () {
+        const id = $(this).data("id");
+        const product = products.find((p) => p.id === id);
+        cart.push(product);
+
+        $("#cartCount")
+          .text(cart.length)
+          .css({ transform: "scale(1.5)", transition: "0.1s" })
+          .delay(100)
+          .queue(function (next) {
+            $(this).css({ transform: "scale(1)" });
+            next();
+          });
+
+        // Memastikan display keranjang diperbarui
+        updateCartDisplay();
+        closeModal();
+      });
+
+      // ... (lanjutan script yang lain hingga akhir) ...
+
+      // ----------------------------------------------------
+      // 6. Cart Modal Handlers
+      // ----------------------------------------------------
+      function openCartModal() {
+        updateCartDisplay();
+        $("#cartModal").addClass("active");
+        $("#cartModalContent").css({ transform: "scale(1)", opacity: "1" });
+      }
+
+      function closeCartModal() {
+        $("#cartModalContent").css({ transform: "scale(0.9)", opacity: "0" });
+        setTimeout(() => {
+          $("#cartModal").removeClass("active");
+        }, 300);
+      }
+
+      $("#cartModal").on("click", function (e) {
+        if (e.target === this) {
+          closeCartModal();
+        }
+      });
+      $("#closeCartModal").click(closeCartModal);
+
+      // Hubungkan tombol keranjang di navbar
+      $("#openCartBtn").click(openCartModal);
+
+      // ----------------------------------------------------
+      // 7. WhatsApp Checkout Logic
+      // ----------------------------------------------------
+      $("#checkoutWhatsappBtn").click(function () {
+        if (cart.length === 0) return;
+
+        const total = $(this).data("total");
+        let message =
+          "Halo TokoTanaman! Saya ingin memesan list tanaman berikut:\n\n";
+
+        const aggregatedCart = cart.reduce((acc, product) => {
+          const existing = acc.find((item) => item.id === product.id);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            acc.push({ ...product, qty: 1, price: product.price });
+          }
+          return acc;
+        }, []);
+
+        // Buat list per produk
+        aggregatedCart.forEach((item) => {
+          const subtotal = item.price * item.qty;
+          message += `* ${item.qty}x ${
+            item.name
+          }* (Rp ${subtotal.toLocaleString("id-ID")})\n`;
+        });
+
+        message += `\n---------------------------------------\n`;
+        message += `*TOTAL BELANJA:* Rp ${total.toLocaleString("id-ID")}`;
+        message += `\n\n(Mohon konfirmasi ketersediaan dan biaya pengiriman)`;
+
+        // Encode URL dan buka WhatsApp
+        const whatsappUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(
+          message
+        )}`;
+        window.open(whatsappUrl, "_blank");
+      });
+
+      // ----------------------------------------------------
+      // 8. Hero Typing Effect
+      // ----------------------------------------------------
+      const heroText = $("#heroTyping").text();
+      $("#heroTyping").text(""); // Clear original text
+      let k = 0;
+
+      function typeWriter() {
+        if (k < heroText.length) {
+          $("#heroTyping").append(heroText.charAt(k));
+          k++;
+          setTimeout(typeWriter, 40);
+        } else {
+          $("#heroTyping").addClass("border-r-4 border-white animate-pulse");
+        }
+      }
+      typeWriter();
+
+      // ----------------------------------------------------
+      // 9. Navigation Active State on Scroll
+      // ----------------------------------------------------
+      const navLinks = $(".nav-link");
+      const sections = $("section");
+
+      $(window).on("scroll", function () {
+        let current = "beranda"; // Default to home
+
+        sections.each(function () {
+          const sectionTop = $(this).offset().top;
+          if (pageYOffset >= sectionTop - 150) {
+            current = $(this).attr("id");
+          }
+        });
+
+        navLinks.removeClass("active");
+        $(`a[href="#${current}"]`).addClass("active");
+      });
+
+      // ----------------------------------------------------
+      // 10. Mobile Menu Toggle
+      // ----------------------------------------------------
+      $("#menuBtn").click(function () {
+        $("#mobileMenu").slideToggle(300);
+
+        const icon = $(this).find("i");
+        if (icon.hasClass("fa-bars")) {
+          icon.removeClass("fa-bars").addClass("fa-times");
+        } else {
+          icon.removeClass("fa-times").addClass("fa-bars");
+        }
+      });
+
+      $("#mobileMenu a").click(function () {
+        $("#mobileMenu").slideUp(300);
+        $("#menuBtn").find("i").removeClass("fa-times").addClass("fa-bars");
+      });
+
+      // ----------------------------------------------------
+      // 11. Testimonials Data & Carousel
+      // ----------------------------------------------------
+      const testimonials = [
+        {
+          name: "Rina S.",
+          text: "Monstera-nya besar dan sehat banget! Pengiriman super aman sampai ke rumah tanpa ada daun yang rusak. Pelayanan konsultasi perawatannya juga sangat membantu.",
+          plant: "Monstera Deliciosa",
+          stars: 5,
+        },
+        {
+          name: "Budi H.",
+          text: "Saya pesan untuk kado. Hasil *custom wrapping*-nya cantik sekali, penerima sangat senang. Tanaman Lidah Mertua yang saya pilih juga sangat segar. Rekomendasi!",
+          plant: "Lidah Mertua",
+          stars: 5,
+        },
+        {
+          name: "Citra K.",
+          text: "Philodendron Pink yang langka tiba dalam kondisi prima. Harganya sesuai dengan kualitas premium yang ditawarkan. Puas sekali dengan koleksi TokoTanaman.",
+          plant: "Philodendron Pink",
+          stars: 4,
+        },
+        {
+          name: "Agus P.",
+          text: "Aglonema Emerald saya sekarang menjadi pusat perhatian di ruang tamu. Warna daunnya memukau! Proses *repotting* juga dilakukan dengan sangat profesional.",
+          plant: "Aglonema Emerald",
+          stars: 5,
+        },
+      ];
+
+      function renderTestimonials() {
+        const carousel = $("#testiCarousel");
+        testimonials.forEach((t) => {
+          let starHtml = "";
+          for (let s = 0; s < 5; s++) {
+            starHtml += `<i class="fa fa-star ${
+              s < t.stars ? "text-yellow-400" : "text-gray-300"
+            }"></i>`;
+          }
+
+          carousel.append(`
+            <div class="flex-shrink-0 w-80 md:w-[28rem] bg-white p-8 rounded-2xl shadow-xl border-t-4 border-green-300 transform hover:scale-[1.01] transition duration-300">
+                <div class="flex mb-4 text-xl">${starHtml}</div>
+                <p class="text-gray-700 italic mb-6 text-lg">"${t.text}"</p>
+                <p class="font-bold primary-dark-text text-xl">${t.name}</p>
+                <span class="text-sm text-green-500 font-semibold">Membeli: ${t.plant}</span>
+            </div>
+        `);
+        });
+      }
+      renderTestimonials();
+
+      // Carousel Navigation
+      const carousel = $("#testiCarousel");
+      const itemWidth = 320; // w-80 (320px)
+      const mdItemWidth = 448; // w-[28rem] (448px)
+      const gap = 32; // gap-8 (32px)
+
+      $("#nextTesti").click(function () {
+        const currentItemWidth =
+          $(window).width() >= 768 ? mdItemWidth : itemWidth;
+        const scrollDistance = currentItemWidth + gap;
+        carousel.animate(
+          { scrollLeft: carousel.scrollLeft() + scrollDistance },
+          400
+        );
+      });
+
+      $("#prevTesti").click(function () {
+        const currentItemWidth =
+          $(window).width() >= 768 ? mdItemWidth : itemWidth;
+        const scrollDistance = currentItemWidth + gap;
+        carousel.animate(
+          { scrollLeft: carousel.scrollLeft() - scrollDistance },
+          400
+        );
+      });
+    </script>
+  </body>
+</html>
