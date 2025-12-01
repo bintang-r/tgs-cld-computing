@@ -15,39 +15,44 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <style>
-      /* Warna Premium: Forest Green & Sage */
       :root {
-        --primary-dark: #0e3a20; /* Lebih gelap, seperti Forest Green */
-        --primary-light: #4c8a6b; /* Sage/Moss Green */
-        --primary-bg: #f7f9f7; /* Background yang lebih mewah */
+        --primary-dark: #0e3a20;
+        --primary-light: #4c8a6b;
+        --primary-bg: #f7f9f7;
       }
+
       .primary-dark-bg {
         background-color: var(--primary-dark);
       }
+
       .primary-dark-text {
         color: var(--primary-dark);
       }
+
       .gradient-primary {
         background: linear-gradient(
           90deg,
           var(--primary-dark) 0%,
           #2c5f42 100%
-        ); /* Transisi Green yang halus */
+        );
       }
+
       .btn-primary {
         background-color: var(--primary-dark);
         transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
       }
+
       .btn-primary:hover {
         background-color: var(--primary-light);
         transform: translateY(-2px);
         box-shadow: 0 10px 20px rgba(14, 58, 32, 0.3);
       }
-      /* Gaya Navigasi */
+
       .nav-link {
         position: relative;
         padding-bottom: 0.5rem;
       }
+
       .nav-link::after {
         content: "";
         position: absolute;
@@ -55,18 +60,20 @@
         left: 0;
         width: 0%;
         height: 3px;
-        background-color: #a7f3d0; /* green-200 */
+        background-color: #a7f3d0;
         transition: width 0.3s ease-out;
       }
+
       .nav-link:hover::after,
       .nav-link.active::after {
         width: 100%;
       }
+
       .nav-link.active {
         font-weight: 600;
         color: #a7f3d0;
       }
-      /* Category Button Baru */
+
       .category-btn {
         padding: 0.75rem 2rem;
         border-radius: 9999px;
@@ -76,6 +83,7 @@
         transition: 0.3s;
         border: 2px solid var(--primary-dark);
       }
+
       .category-btn.active,
       .category-btn:hover {
         background: var(--primary-dark);
@@ -83,40 +91,45 @@
         box-shadow: 0 5px 15px rgba(14, 58, 32, 0.4);
         transform: translateY(-1px);
       }
-      /* Modal */
+
       #productModal {
         display: none;
         align-items: center;
         justify-content: center;
       }
+
       #productModal.active {
         display: flex !important;
       }
-      /* Modal Cart */
+
       #cartModal {
         display: none;
         align-items: center;
         justify-content: center;
       }
+
       #cartModal.active {
         display: flex !important;
       }
-      /* Scrollbar Hide (Testimoni) */
+
       #testiCarousel {
         scrollbar-width: none;
         -ms-overflow-style: none;
       }
+
       #testiCarousel::-webkit-scrollbar {
         display: none;
       }
-      /* Scrollbar untuk Cart List */
+
       #cartItemsList::-webkit-scrollbar {
         width: 8px;
       }
+
       #cartItemsList::-webkit-scrollbar-thumb {
         background-color: var(--primary-light);
         border-radius: 4px;
       }
+
       #cartItemsList::-webkit-scrollbar-track {
         background: #f1f1f1;
       }
@@ -745,7 +758,6 @@
           category: "indoor",
           description:
             "Tanaman ikonik dengan daun berlubang yang besar. Cocok untuk desain interior modern.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/1.jpg",
         },
         {
@@ -755,7 +767,6 @@
           category: "indoor",
           description:
             "Tahan banting dan efektif membersihkan udara. Perawatan super mudah.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/2.jpg",
         },
         {
@@ -765,7 +776,6 @@
           category: "indoor",
           description:
             "Pohon indoor yang elegan dengan daun besar berbentuk biola. Ideal sebagai *statement piece*.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/3.jpg",
         },
         {
@@ -775,7 +785,6 @@
           category: "rare",
           description:
             "Aglonema dengan warna hijau zamrud yang mewah. Koleksi wajib bagi kolektor.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/4.jpg",
         },
         {
@@ -785,7 +794,6 @@
           category: "outdoor",
           description:
             "Palem tropis yang indah untuk taman atau teras. Memberikan nuansa liburan.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/5.jpg",
         },
         {
@@ -795,7 +803,6 @@
           category: "indoor",
           description:
             "Miniatur kaktus yang lucu, sempurna untuk meja kerja atau hadiah.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/6.jpg",
         },
         {
@@ -805,7 +812,6 @@
           category: "outdoor",
           description:
             "Tanaman pagar yang cepat tumbuh, memberikan privasi dan estetika alami.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/7.jpg",
         },
         {
@@ -815,7 +821,6 @@
           category: "rare",
           description:
             "Varietas langka dengan daun berwarna merah muda cerah. Sangat cantik dan dicari.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/8.jpg",
         },
         {
@@ -824,7 +829,6 @@
           price: 40000,
           category: "indoor",
           description: "Daun bergaris halus, cantik untuk sudut ruangan.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/9.jpg",
         },
         {
@@ -833,7 +837,6 @@
           price: 20000,
           category: "indoor",
           description: "Tanaman gantung yang mudah dirawat dan cepat tumbuh.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/10.jpg",
         },
         {
@@ -842,7 +845,6 @@
           price: 50000,
           category: "indoor",
           description: "Tahan kekeringan, pilihan sempurna untuk pemula.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/11.jpg",
         },
         {
@@ -851,7 +853,6 @@
           price: 250000,
           category: "outdoor",
           description: "Bonsai premium, seni hidup di rumah Anda.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/12.jpg",
         },
         {
@@ -860,7 +861,6 @@
           price: 150000,
           category: "indoor",
           description: "Bunga anggrek elegan dengan perawatan khusus.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/13.jpg",
         },
         {
@@ -869,7 +869,6 @@
           price: 35000,
           category: "indoor",
           description: "Daun seperti kulit semangka, unik dan menarik.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/14.jpg",
         },
         {
@@ -878,7 +877,6 @@
           price: 90000,
           category: "rare",
           description: "Alocasia dengan daun bertekstur beludru hitam.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/15.jpg",
         },
         {
@@ -887,7 +885,6 @@
           price: 65000,
           category: "outdoor",
           description: "Pohon peneduh cepat tumbuh untuk taman.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/16.jpg",
         },
         {
@@ -896,7 +893,6 @@
           price: 28000,
           category: "indoor",
           description: "Succulent berbulu, indah di bawah sinar matahari.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/17.jpg",
         },
         {
@@ -905,7 +901,6 @@
           price: 75000,
           category: "rare",
           description: "Daun tiga warna: hijau, putih, dan pink cerah.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/18.jpg",
         },
         {
@@ -914,7 +909,6 @@
           price: 55000,
           category: "indoor",
           description: "Pohon uang, dipercaya membawa keberuntungan.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/19.jpg",
         },
         {
@@ -923,7 +917,6 @@
           price: 48000,
           category: "indoor",
           description: "Daun berbintik perak, sangat dekoratif.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/20.jpg",
         },
         {
@@ -932,7 +925,6 @@
           price: 40000,
           category: "indoor",
           description: "Tanaman tropis dengan siluet dramatis.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/21.jpg",
         },
         {
@@ -941,7 +933,6 @@
           price: 180000,
           category: "outdoor",
           description: "Mirip palem purba, tahan lama dan elegan.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/22.jpg",
         },
         {
@@ -950,7 +941,6 @@
           price: 85000,
           category: "rare",
           description: "Tanaman karnivora unik, penangkap serangga alami.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/23.jpg",
         },
         {
@@ -960,7 +950,6 @@
           category: "indoor",
           description:
             "Tekstur ringan dan berbulu, cocok untuk keranjang gantung.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/24.jpg",
         },
         {
@@ -969,7 +958,6 @@
           price: 70000,
           category: "indoor",
           description: "Kaktus kolom besar, ideal untuk nuansa gurun.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/25.jpg",
         },
         {
@@ -978,7 +966,6 @@
           price: 95000,
           category: "rare",
           description: "Kaktus bulat berwarna emas, koleksi langka.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/26.jpg",
         },
         {
@@ -987,7 +974,6 @@
           price: 60000,
           category: "outdoor",
           description: "Pohon kecil dengan daun pedang yang kuat.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/27.jpg",
         },
         {
@@ -996,7 +982,6 @@
           price: 32000,
           category: "indoor",
           description: "Succulent transparan, terlihat seperti kristal hijau.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/28.jpg",
         },
         {
@@ -1005,7 +990,6 @@
           price: 110000,
           category: "outdoor",
           description: "Bunga indah menyerupai burung, simbol tropis.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/29.jpg",
         },
         {
@@ -1014,7 +998,6 @@
           price: 130000,
           category: "rare",
           description: "Daun hijau gelap dengan garis-garis putih unik.",
-          // >>> LINK IMAGE BARU <<<
           image: "./img/product/30.jpg",
         },
       ];
@@ -1022,14 +1005,10 @@
       let cart = [];
       let currentCategory = "all";
 
-      // >>> Variabel untuk Fitur Load More <<<
-      const productsPerLoad = 5; // Jumlah produk yang akan dimuat setiap kali tombol ditekan
-      let currentProductCount = 8; // Mulai dengan 8 produk (default tampilan awal)
-      const loadMoreBtn = $(".btn-primary.shadow-xl"); // Tombol "Lihat Produk Lainnya"
+      const productsPerLoad = 5;
+      let currentProductCount = 8;
+      const loadMoreBtn = $(".btn-primary.shadow-xl");
 
-      // ----------------------------------------------------
-      // 1. Render Product Grid
-      // ----------------------------------------------------
       function renderProducts(category = "all", count = currentProductCount) {
         const grid = $("#productGrid");
         grid.empty();
@@ -1082,18 +1061,13 @@
         checkLoadMoreButton(filteredProducts.length);
       }
 
-      // Panggil renderProducts saat halaman dimuat
       renderProducts();
 
-      // ----------------------------------------------------
-      // 2. Load More Logic
-      // ----------------------------------------------------
       function loadMoreProducts() {
         currentProductCount += productsPerLoad;
         renderProducts(currentCategory, currentProductCount);
       }
 
-      // Cek apakah tombol Load More perlu disembunyikan
       function checkLoadMoreButton(totalFilteredProducts) {
         if (currentProductCount >= totalFilteredProducts) {
           loadMoreBtn.hide();
@@ -1102,23 +1076,16 @@
         }
       }
 
-      // Tambahkan event listener pada tombol "Lihat Produk Lainnya"
       loadMoreBtn.on("click", loadMoreProducts);
 
-      // ----------------------------------------------------
-      // 3. Category Filter
-      // ----------------------------------------------------
       $(".category-btn").click(function () {
         $(".category-btn").removeClass("active");
         $(this).addClass("active");
         currentCategory = $(this).data("category");
-        currentProductCount = 8; // Reset count saat kategori diubah
+        currentProductCount = 8;
         renderProducts(currentCategory, currentProductCount);
       });
 
-      // ----------------------------------------------------
-      // 4. Product Modal Logic
-      // ----------------------------------------------------
       function closeModal() {
         $("#modalContent").css({ transform: "scale(0.9)", opacity: "0" });
         setTimeout(() => {
@@ -1185,14 +1152,6 @@
         }
       });
 
-      // ----------------------------------------------------
-      // 5. Cart Logic & Cart Display
-      // ----------------------------------------------------
-      // ... (Bagian JavaScript di atas ini tetap sama) ...
-
-      // ----------------------------------------------------
-      // 5. Cart Logic & Cart Display (MODIFIED)
-      // ----------------------------------------------------
       function updateCartDisplay() {
         const list = $("#cartItemsList");
         const totalElement = $("#cartTotal");
@@ -1210,8 +1169,6 @@
           return;
         }
 
-        // Agregasi produk untuk display
-        // Menggunakan Map untuk menyimpan agregasi berdasarkan ID dan kuantitas
         const aggregatedCart = cart.reduce((acc, product) => {
           const existing = acc.find((item) => item.id === product.id);
           if (existing) {
@@ -1271,7 +1228,6 @@
         checkoutBtn.data("total", total);
       }
 
-      // Fungsi untuk menambah kuantitas
       function increaseItem(id) {
         const product = products.find((p) => p.id === id);
         if (product) {
@@ -1281,23 +1237,16 @@
         }
       }
 
-      // Fungsi untuk mengurangi kuantitas
       function decreaseItem(id) {
-        // Cari index item terakhir dengan ID tersebut
         const index = cart.lastIndexOf(cart.find((item) => item.id === id));
 
         if (index > -1) {
-          cart.splice(index, 1); // Hapus satu item
+          cart.splice(index, 1);
           $("#cartCount").text(cart.length);
           updateCartDisplay();
         }
       }
 
-      // ----------------------------------------------------
-      // Event Listeners Counter dan Delete
-      // ----------------------------------------------------
-
-      // Listener untuk tombol + dan -
       $(document).on("click", ".qty-btn", function () {
         const id = $(this).data("id");
         const action = $(this).data("action");
@@ -1305,38 +1254,26 @@
         if (action === "increase") {
           increaseItem(id);
         } else if (action === "decrease") {
-          // Jika kuantitas saat ini 1, tombol decrease akan menghapus item.
-          // Atau kita biarkan decreaseItem yang menghapus jika count menjadi 0
           const itemInCart = cart.filter((item) => item.id === id);
           if (itemInCart.length > 1) {
             decreaseItem(id);
           } else {
-            // Hapus item jika kuantitasnya 1 dan tombol minus diklik
             removeItemCompletely(id);
           }
         }
       });
 
-      // Fungsi untuk menghapus semua item dengan ID tertentu
       function removeItemCompletely(id) {
         cart = cart.filter((item) => item.id !== id);
         $("#cartCount").text(cart.length);
         updateCartDisplay();
       }
 
-      // Listener untuk tombol Hapus (tong sampah)
       $(document).on("click", ".remove-item-btn", function () {
         const idToRemove = $(this).data("id");
         removeItemCompletely(idToRemove);
       });
 
-      // ----------------------------------------------------
-      // ... (lanjutan script yang lain seperti .add-cart-btn, close/open modal, checkout, dll. tetap sama) ...
-      // Perhatikan: Anda perlu menghapus `$(document).on("click", ".remove-item-btn", function () { ... });` yang lama
-      // dan pastikan bagian `add-cart-btn` hanya memanggil `updateCartDisplay();`
-      // ----------------------------------------------------
-
-      // Mengganti logic .add-cart-btn yang lama:
       $(document).on("click", ".add-cart-btn", function () {
         const id = $(this).data("id");
         const product = products.find((p) => p.id === id);
@@ -1351,16 +1288,10 @@
             next();
           });
 
-        // Memastikan display keranjang diperbarui
         updateCartDisplay();
         closeModal();
       });
 
-      // ... (lanjutan script yang lain hingga akhir) ...
-
-      // ----------------------------------------------------
-      // 6. Cart Modal Handlers
-      // ----------------------------------------------------
       function openCartModal() {
         updateCartDisplay();
         $("#cartModal").addClass("active");
@@ -1381,12 +1312,8 @@
       });
       $("#closeCartModal").click(closeCartModal);
 
-      // Hubungkan tombol keranjang di navbar
       $("#openCartBtn").click(openCartModal);
 
-      // ----------------------------------------------------
-      // 7. WhatsApp Checkout Logic
-      // ----------------------------------------------------
       $("#checkoutWhatsappBtn").click(function () {
         if (cart.length === 0) return;
 
@@ -1404,7 +1331,6 @@
           return acc;
         }, []);
 
-        // Buat list per produk
         aggregatedCart.forEach((item) => {
           const subtotal = item.price * item.qty;
           message += `* ${item.qty}x ${
@@ -1416,18 +1342,14 @@
         message += `*TOTAL BELANJA:* Rp ${total.toLocaleString("id-ID")}`;
         message += `\n\n(Mohon konfirmasi ketersediaan dan biaya pengiriman)`;
 
-        // Encode URL dan buka WhatsApp
         const whatsappUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(
           message
         )}`;
         window.open(whatsappUrl, "_blank");
       });
 
-      // ----------------------------------------------------
-      // 8. Hero Typing Effect
-      // ----------------------------------------------------
       const heroText = $("#heroTyping").text();
-      $("#heroTyping").text(""); // Clear original text
+      $("#heroTyping").text("");
       let k = 0;
 
       function typeWriter() {
@@ -1441,14 +1363,11 @@
       }
       typeWriter();
 
-      // ----------------------------------------------------
-      // 9. Navigation Active State on Scroll
-      // ----------------------------------------------------
       const navLinks = $(".nav-link");
       const sections = $("section");
 
       $(window).on("scroll", function () {
-        let current = "beranda"; // Default to home
+        let current = "beranda";
 
         sections.each(function () {
           const sectionTop = $(this).offset().top;
@@ -1461,9 +1380,6 @@
         $(`a[href="#${current}"]`).addClass("active");
       });
 
-      // ----------------------------------------------------
-      // 10. Mobile Menu Toggle
-      // ----------------------------------------------------
       $("#menuBtn").click(function () {
         $("#mobileMenu").slideToggle(300);
 
@@ -1480,9 +1396,6 @@
         $("#menuBtn").find("i").removeClass("fa-times").addClass("fa-bars");
       });
 
-      // ----------------------------------------------------
-      // 11. Testimonials Data & Carousel
-      // ----------------------------------------------------
       const testimonials = [
         {
           name: "Rina S.",
@@ -1532,11 +1445,10 @@
       }
       renderTestimonials();
 
-      // Carousel Navigation
       const carousel = $("#testiCarousel");
-      const itemWidth = 320; // w-80 (320px)
-      const mdItemWidth = 448; // w-[28rem] (448px)
-      const gap = 32; // gap-8 (32px)
+      const itemWidth = 320;
+      const mdItemWidth = 448;
+      const gap = 32;
 
       $("#nextTesti").click(function () {
         const currentItemWidth =
